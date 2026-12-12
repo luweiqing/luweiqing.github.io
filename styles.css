@@ -22,3 +22,26 @@
 @media screen and (min-width:761px){.intro{container-type:inline-size}.intro h1{max-width:none;font-size:clamp(26px,5.5cqi,43px);letter-spacing:-.03em;white-space:nowrap}}
 @media screen and (min-width:1500px){.intro h1{font-size:clamp(26px,5.5cqi,46px)}}
 @media print{.layout{display:block;max-width:none;padding:0}.profile{position:static;height:auto;display:block;page-break-after:avoid}.profile-photo,.side-nav,.profile-bottom,.filters,.copy-button,.expand-hint,.work-overview{display:none}.profile-name{font-size:26px}.profile-links{margin:10px 0 20px}.intro{padding-top:0}.intro h1{font-size:28px}.paper{break-inside:avoid;grid-template-columns:170px 1fr}.paper-image-button img{height:125px}.section{padding-top:20px}.project,.award{break-inside:avoid}a{color:inherit}.lightbox{display:none}}
+.video-sources {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.video-sources button {
+  padding: 4px 11px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--accent);
+  font: inherit;
+  font-size: 13px;
+}
+.video-sources button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+.video-sources button:hover, .video-sources button:focus-visible { border-color: var(--accent); }
+.video-sources a { margin-left: 6px; font-size: 12px; }

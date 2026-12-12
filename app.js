@@ -1,5 +1,26 @@
 (() => {
   'use strict';
+  const pickerTemplate = document.querySelector('#video-source-picker');
+  document.querySelectorAll('.project-video[data-bvid]').forEach(video => {
+    if (!video.dataset.bvid) return;
+    const frame = video.querySelector('iframe');
+    const bvid = encodeURIComponent(video.dataset.bvid);
+    const sources = {
+      youtube: frame.src,
+      bilibili: `https://player.bilibili.com/player.html?bvid=${bvid}&autoplay=0`
+    };
+    const picker = pickerTemplate.content.firstElementChild.cloneNode(true);
+    const watchLink = picker.querySelector('a');
+    watchLink.href = `https://www.bilibili.com/video/${bvid}/`;
+    const buttons = picker.querySelectorAll('button');
+    buttons.forEach(button => button.addEventListener('click', () => {
+      if (button.getAttribute('aria-pressed') === 'true') return;
+      frame.src = sources[button.dataset.source];
+      watchLink.hidden = button.dataset.source !== 'bilibili';
+      buttons.forEach(option => option.setAttribute('aria-pressed', String(option === button)));
+    }));
+    video.before(picker);
+  });
   const dialog = document.querySelector('.lightbox');
   const modalBody = dialog.querySelector('.lightbox-body');
   document.querySelectorAll('[data-full-image], [data-figures]').forEach(button => button.addEventListener('click', () => {
